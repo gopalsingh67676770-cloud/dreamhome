@@ -1,0 +1,247 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Profile &amp; Dashboard | Dream Home</title>
+  <meta name="description" content="Manage your Dream Home client profile, saved properties, private tour bookings, and dedicated advisory preferences.">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container navbar">
+      <a href="{% url 'index' %}" class="brand-logo site-logo" aria-label="Dream Home Homepage">
+        <div class="brand-icon site-logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <span class="site-logo-text">Dream<span>Home</span></span>
+      </a>
+
+      <ul class="nav-links nav-menu" id="navLinks">
+        <li><a href="{% url 'index' %}" class="nav-link">Home</a></li>
+        <li><a href="{% url 'buy' %}" class="nav-link">Buy</a></li>
+        <li><a href="{% url 'rent' %}" class="nav-link">Rent</a></li>
+        <li><a href="{% url 'properties' %}" class="nav-link">Properties</a></li>
+        <li><a href="{% url 'about' %}" class="nav-link">About Us</a></li>
+        <li><a href="{% url 'services' %}" class="nav-link">Services</a></li>
+        <li><a href="{% url 'contact' %}" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="nav-auth-container" id="navAuthContainer">
+          <a href="{% url 'login' %}" class="btn btn-primary btn-sm">Login / Sign Up</a>
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================================================
+         PAGE BANNER
+         ========================================================================== -->
+    <section class="page-banner">
+      <div class="container">
+        <h1 class="page-banner-title">Client Dashboard</h1>
+        <p class="page-banner-desc">Manage your saved residential portfolios, viewings schedule, and dedicated advisory contacts.</p>
+        <div class="breadcrumb">
+          <a href="{% url 'index' %}">Home</a>
+          <span>/</span>
+          <span>Dashboard</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         PROFILE CONTENT (Protected by js/auth.js)
+         ========================================================================== -->
+    <section class="profile-section" id="profileContainer">
+      <div class="container">
+        <div class="profile-layout">
+          
+          <!-- Sidebar: User Info Card -->
+          <aside class="profile-sidebar-card">
+            <div class="profile-avatar-large" id="profileInitials">DH</div>
+            <h2 class="profile-name" id="profileName">Verified Member</h2>
+            <div class="profile-badge" id="profileRole">Luxury Homebuyer</div>
+
+            <div class="profile-meta-list">
+              <div class="profile-meta-item">
+                <span class="profile-meta-label">Email Address</span>
+                <span class="profile-meta-val" id="profileEmail">member@example.com</span>
+              </div>
+              <div class="profile-meta-item">
+                <span class="profile-meta-label">Mobile Number</span>
+                <span class="profile-meta-val" id="profilePhone">+91 98450 12345</span>
+              </div>
+              <div class="profile-meta-item">
+                <span class="profile-meta-label">Member Since</span>
+                <span class="profile-meta-val" id="profileJoined">2026</span>
+              </div>
+              <div class="profile-meta-item">
+                <span class="profile-meta-label">Advisory Desk</span>
+                <span class="profile-meta-val">Bengaluru Lounge (Assigned)</span>
+              </div>
+            </div>
+
+            <div class="profile-sidebar-actions">
+              <a href="{% url 'contact' %}" class="btn btn-primary btn-sm btn-block">Schedule Site Inspection</a>
+              <button type="button" class="btn btn-outline btn-sm btn-block" id="profileLogoutBtn">
+                Log Out of Account
+              </button>
+            </div>
+          </aside>
+
+          <!-- Main Content: Shortlisted Properties & Consultation Status -->
+          <div class="profile-main-card">
+            <h3 class="profile-section-title">Your Shortlisted Properties</h3>
+            <p class="profile-section-sub">Verified luxury residences saved to your private Dream Home portfolio for fast comparison and walkthrough coordination.</p>
+            
+            <div class="saved-properties-grid" id="profileSavedGrid">
+              <!-- Dynamically populated from PROPERTIES_DATA via js/auth.js -->
+            </div>
+
+            <div class="auth-demo-banner mt-4">
+              <strong>Demonstration Profile Environment:</strong> Session data is maintained in client-side storage for testing. A production real estate portal links this dashboard to persistent cloud databases, automated CRM notifications, and scheduled calendar invites.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="{% url 'index' %}" class="footer-logo">
+            <div class="brand-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </div>
+            <span>Dream<span>Home</span></span>
+          </a>
+          <p class="footer-desc">
+            India's leading luxury real estate consultancy, offering bespoke architectural residences, gated villa enclaves, luxury penthouses, and high-yield commercial property portfolios.
+          </p>
+          <div class="footer-badges">
+            <span class="badge badge-green">RERA Approved</span>
+            <span class="badge badge-sale">CREDAI Member</span>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="{% url 'index' %}" class="footer-link">Home Overview</a></li>
+            <li><a href="{% url 'buy' %}" class="footer-link">Buy Properties</a></li>
+            <li><a href="{% url 'rent' %}" class="footer-link">Rent Properties</a></li>
+            <li><a href="{% url 'properties' %}" class="footer-link">Property Portfolio</a></li>
+            <li><a href="{% url 'services' %}" class="footer-link">Our Services</a></li>
+            <li><a href="{% url 'about' %}" class="footer-link">About Dream Home</a></li>
+            <li><a href="{% url 'contact' %}" class="footer-link">Contact &amp; Advisory</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Prime Hubs</h4>
+          <ul class="footer-links">
+            <li><a href="{% url 'buy' %}?location=Bengaluru" class="footer-link">Bengaluru Metro</a></li>
+            <li><a href="{% url 'buy' %}?location=Mumbai" class="footer-link">Mumbai &amp; BKC</a></li>
+            <li><a href="{% url 'buy' %}?location=Hyderabad" class="footer-link">Hyderabad HITEC City</a></li>
+            <li><a href="{% url 'buy' %}?location=Goa" class="footer-link">Goa Luxury Retreats</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Contact &amp; HQ</h4>
+          <div class="footer-contact-list">
+            <div class="footer-contact-item">
+              <svg class="footer-contact-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <div>
+                <strong>Bengaluru Headquarters</strong>
+                <div>Level 8, Prestige Trade Tower, Palace Road, High Grounds, Sampangi Rama Nagar, Bengaluru, Karnataka 560001</div>
+              </div>
+            </div>
+            <div class="footer-contact-item">
+              <svg class="footer-contact-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <div>
+                <strong>Direct Lines &amp; Toll-Free</strong>
+                <div><a href="tel:+918049208800">+91 (080) 4920-8800</a> | <a href="tel:+919845012345">+91 98450 12345</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Regulatory Strip -->
+      <div class="footer-rera-bar">
+        <div class="rera-info">
+          <svg class="rera-shield-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <div class="rera-text">
+            <strong>RERA Statutory Registration:</strong> Karnataka RERA: PRM/KA/RERA/1251/310/AG/240118/006543 | MahaRERA: A51900038921 | GSTIN: 29AABCD1234E1Z5
+            <br>
+            <span>All properties marketed are compliant with the Real Estate (Regulation and Development) Act, 2016.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom Row -->
+      <div class="footer-bottom">
+        <div>&copy; 2026 Dream Home Real Estate Private Limited. All rights reserved.</div>
+        <div class="footer-bottom-links">
+          <a href="{% url 'about' %}#privacy">Privacy Policy</a>
+          <a href="{% url 'about' %}#terms">Terms &amp; Conditions</a>
+          <a href="{% url 'about' %}#rera">RERA Disclosures</a>
+          <a href="{% url 'properties' %}">Sitemap</a>
+        </div>
+        <div>Crafted with precision for discerning homeowners across India. (Demonstration Portfolio)</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Concierge -->
+  <a href="https://wa.me/919845012345?text=Hello%20Dream%20Home%20team,%20I'd%20like%20to%20chat%20about%20a%20property" target="_blank" rel="noopener noreferrer" class="concierge-float" aria-label="Chat with a Dream Home advisor on WhatsApp">
+    <div class="concierge-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+    </div>
+    <div class="concierge-status">
+      <span class="concierge-title">Chat with our team</span>
+      <span class="concierge-sub"><span class="online-dot"></span> Online &bull; Replies in mins</span>
+    </div>
+  </a>
+
+  <!-- External JavaScript strictly linked -->
+  <script src="{% static 'js/properties.js' %}"></script>
+  <script src="{% static 'js/script.js' %}"></script>
+  <script src="{% static 'js/auth.js' %}"></script>
+</body>
+</html>

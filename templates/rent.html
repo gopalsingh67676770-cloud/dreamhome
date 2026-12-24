@@ -1,0 +1,376 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rent Properties | Dream Home Luxury Rentals India</title>
+  <meta name="description" content="Discover premium apartments, furnished flats, and luxury houses for rent in Bengaluru, Mumbai, Hyderabad, and Goa. Verified landlords, transparent security deposits.">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container navbar">
+      <a href="{% url 'index' %}" class="brand-logo site-logo" aria-label="Dream Home Homepage">
+        <div class="brand-icon site-logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <span class="site-logo-text">Dream<span>Home</span></span>
+      </a>
+
+      <ul class="nav-links nav-menu" id="navLinks">
+        <li><a href="{% url 'index' %}" class="nav-link">Home</a></li>
+        <li><a href="{% url 'buy' %}" class="nav-link">Buy</a></li>
+        <li><a href="{% url 'rent' %}" class="nav-link active">Rent</a></li>
+        <li><a href="{% url 'properties' %}" class="nav-link">Properties</a></li>
+        <li><a href="{% url 'about' %}" class="nav-link">About Us</a></li>
+        <li><a href="{% url 'services' %}" class="nav-link">Services</a></li>
+        <li><a href="{% url 'contact' %}" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="nav-auth-container" id="navAuthContainer">
+          <a href="{% url 'login' %}" class="btn btn-primary btn-sm">Login / Sign Up</a>
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       PAGE BANNER
+       ========================================================================== -->
+  <section class="page-banner">
+    <div class="container">
+      <h1 class="page-banner-title">Properties for Rent</h1>
+      <p class="page-banner-desc">Curated executive apartments, fully furnished flats, and private holiday houses available for monthly and annual lease with verified tenancy agreements.</p>
+      <div class="breadcrumb">
+        <a href="{% url 'index' %}">Home</a>
+        <span>/</span>
+        <span>Rent Properties</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       RENT PROPERTIES LISTINGS & FILTER SECTION
+       ========================================================================== -->
+  <main class="section">
+    <div class="container">
+      <!-- Search & Filter Card -->
+      <div class="filter-bar-card">
+        <form id="rentFilterForm" class="filter-grid">
+          {% csrf_token %}
+          <div class="form-group">
+            <label for="rentKeyword" class="form-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+              </svg>
+              Search Keyword
+            </label>
+            <input type="text" id="rentKeyword" class="form-control" placeholder="E.g. Flat, Indiranagar, Furnished...">
+          </div>
+
+          <div class="form-group">
+            <label for="rentLocation" class="form-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              Location
+            </label>
+            <select id="rentLocation" class="form-control">
+              <option value="all">All Locations</option>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Goa">Goa</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="rentType" class="form-label">Property Type</label>
+            <select id="rentType" class="form-control">
+              <option value="all">All Types</option>
+              <option value="Apartment">Apartment</option>
+              <option value="Flat">Flat</option>
+              <option value="House">House</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="rentBeds" class="form-label">Bedrooms</label>
+            <select id="rentBeds" class="form-control">
+              <option value="all">Any Bedrooms</option>
+              <option value="1">1+ BHK</option>
+              <option value="2">2+ BHK</option>
+              <option value="3">3+ BHK</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="rentMaxPrice" class="form-label">Max Monthly Rent (₹)</label>
+            <input type="number" id="rentMaxPrice" class="form-control" placeholder="E.g. 50000" min="0" step="5000">
+          </div>
+
+          <button type="button" id="resetRentFilters" class="btn btn-outline btn-align-end">Reset</button>
+        </form>
+      </div>
+
+      <!-- Results Meta & Sorting Row -->
+      <div class="results-meta-bar">
+        <div class="results-count" id="rentResultsCount">
+          Showing <strong>6</strong> rental homes
+        </div>
+
+        <div class="sort-group">
+          <label for="rentSort" class="sort-label">Sort By:</label>
+          <select id="rentSort" class="form-control sort-select">
+            <option value="default">Featured / Default</option>
+            <option value="price-asc">Rent: Low to High</option>
+            <option value="price-desc">Rent: High to Low</option>
+            <option value="area-desc">Area: Largest First</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Properties Grid -->
+      <div class="properties-grid" id="rentListingGrid">
+        <!-- Dynamically rendered by js/script.js -->
+      </div>
+
+      <!-- No Results State -->
+      <div class="no-results-box" id="rentNoResults">
+        <div class="no-results-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+            <line x1="8" y1="11" x2="14" y2="11"/>
+          </svg>
+        </div>
+        <h3>No Rental Properties Found</h3>
+        <p class="no-results-desc">
+          We couldn't find any rentals matching your current filters. Try increasing your maximum rent or choosing another city.
+        </p>
+        <button type="button" class="btn btn-primary" id="resetEmptyRentBtn">Clear All Filters</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <!-- Newsletter Subscription Section -->
+      <div class="footer-newsletter-wrap">
+        <div class="newsletter-content">
+          <span class="newsletter-tag">Exclusive Real Estate Insights</span>
+          <h3 class="newsletter-title">Subscribe to Dream Home Luxury Digest</h3>
+          <p class="newsletter-desc">Receive curated property listings, off-market villa offerings, and Indian luxury real estate market forecasts directly in your inbox.</p>
+        </div>
+        <form class="newsletter-form" id="footerNewsletterForm">
+          {% csrf_token %}
+          <div class="newsletter-input-group">
+            <input type="email" class="newsletter-input" id="newsletterEmailInput" placeholder="Enter your email address..." required aria-label="Email address for newsletter">
+            <button type="submit" class="btn btn-primary" id="newsletterSubmitBtn">Subscribe</button>
+          </div>
+          <div class="newsletter-msg" id="newsletterFeedback"></div>
+        </form>
+      </div>
+
+      <!-- Main Footer Grid -->
+      <div class="footer-grid">
+        <!-- Col 1: Brand Profile & Accreditations -->
+        <div class="footer-brand">
+          <a href="{% url 'index' %}" class="footer-logo">
+            <div class="brand-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </div>
+            <span>Dream<span>Home</span></span>
+          </a>
+          <p class="footer-desc">Dream Home is India's leading luxury real estate consultancy, offering bespoke architectural residences, gated villa enclaves, luxury penthouses, and high-yield commercial property portfolios.</p>
+          <div class="footer-badges">
+            <span class="footer-badge-pill">RERA Approved</span>
+            <span class="footer-badge-pill">CREDAI Member</span>
+            <span class="footer-badge-pill">ISO 9001:2015</span>
+          </div>
+          <div class="footer-socials">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><polygon points="10 15 15 12 10 9 10 15"/></svg>
+            </a>
+            <a href="https://wa.me/919845012345" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="WhatsApp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: Navigation Links -->
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="{% url 'index' %}" class="footer-link">Home Overview</a></li>
+            <li><a href="{% url 'buy' %}" class="footer-link">Buy Properties</a></li>
+            <li><a href="{% url 'rent' %}" class="footer-link">Rent Properties</a></li>
+            <li><a href="{% url 'properties' %}" class="footer-link">Property Portfolio</a></li>
+            <li><a href="{% url 'services' %}" class="footer-link">Our Services</a></li>
+            <li><a href="{% url 'about' %}" class="footer-link">About Dream Home</a></li>
+            <li><a href="{% url 'contact' %}" class="footer-link">Contact &amp; Advisory</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Prime Locations & Hubs -->
+        <div>
+          <h4 class="footer-heading">Prime Hubs</h4>
+          <ul class="footer-links">
+            <li><a href="{% url 'rent' %}?location=Bengaluru" class="footer-link">Bengaluru Rentals</a></li>
+            <li><a href="{% url 'rent' %}?location=Mumbai" class="footer-link">Mumbai Rentals</a></li>
+            <li><a href="{% url 'rent' %}?location=Hyderabad" class="footer-link">Hyderabad Rentals</a></li>
+            <li><a href="{% url 'rent' %}?location=Goa" class="footer-link">Goa Holiday Homes</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Property Types -->
+        <div>
+          <h4 class="footer-heading">Properties</h4>
+          <ul class="footer-links">
+            <li><a href="{% url 'buy' %}?type=Villa" class="footer-link">Luxury Villas</a></li>
+            <li><a href="{% url 'buy' %}?type=Penthouse" class="footer-link">Skyline Penthouses</a></li>
+            <li><a href="{% url 'buy' %}?type=Apartment" class="footer-link">Premium Apartments</a></li>
+            <li><a href="{% url 'rent' %}" class="footer-link">Rental Flats</a></li>
+            <li><a href="{% url 'buy' %}?type=House" class="footer-link">Family Houses</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 5: Corporate Contact & Office Hours -->
+        <div>
+          <h4 class="footer-heading">Contact &amp; HQ</h4>
+          <div class="footer-contact-list">
+            <div class="footer-contact-item">
+              <svg class="footer-contact-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <div>
+                <strong>Bengaluru Headquarters</strong>
+                <span>Dream Home Towers, Level 8, Outer Ring Road, Manyata Tech Park, Bengaluru, KA 560045</span>
+              </div>
+            </div>
+            <div class="footer-contact-item">
+              <svg class="footer-contact-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <div>
+                <strong>Direct Lines &amp; Toll-Free</strong>
+                <div><a href="tel:18001203732">Toll-Free: 1800-120-DREAM (3732)</a></div>
+                <div><a href="tel:+918049208800">+91 (080) 4920-8800</a> | <a href="tel:+919845012345">+91 98450 12345</a></div>
+              </div>
+            </div>
+            <div class="footer-contact-item">
+              <svg class="footer-contact-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <div>
+                <strong>Official Email Desks</strong>
+                <div><a href="mailto:contact@dreamhome.in">contact@dreamhome.in</a></div>
+                <div><a href="mailto:nri.desk@dreamhome.in">nri.desk@dreamhome.in</a></div>
+              </div>
+            </div>
+            <div class="footer-contact-item">
+              <svg class="footer-contact-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <div>
+                <strong>Operating Hours (IST)</strong>
+                <span>Mon – Sat: 9:00 AM – 7:30 PM<br>Sunday: 10:00 AM – 4:00 PM (By Appointment)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Regulatory & RERA Registration Strip -->
+      <div class="footer-rera-bar">
+        <div class="rera-info">
+          <svg class="rera-shield-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <div class="rera-text">
+            <strong>RERA Statutory Registration:</strong> Karnataka RERA: PRM/KA/RERA/1251/310/AG/240118/006543 | MahaRERA: A51900038921 | GSTIN: 29AABCD1234E1Z5
+            <br>
+            <span>All properties marketed are compliant with the Real Estate (Regulation and Development) Act, 2016.</span>
+          </div>
+        </div>
+        <div class="rera-badges">
+          <span class="rera-pill">100% Verified Titles</span>
+          <span class="rera-pill">Zero Brokerage on New Launches</span>
+        </div>
+      </div>
+
+      <!-- Footer Bottom Row -->
+      <div class="footer-bottom">
+        <div>&copy; 2026 Dream Home Real Estate Private Limited. All rights reserved.</div>
+        <div class="footer-bottom-links">
+          <a href="{% url 'about' %}#privacy">Privacy Policy</a>
+          <a href="{% url 'about' %}#terms">Terms &amp; Conditions</a>
+          <a href="{% url 'about' %}#rera">RERA Disclosures</a>
+          <a href="{% url 'properties' %}">Sitemap</a>
+        </div>
+        <div>Crafted with precision for discerning homeowners across India. (Demonstration Portfolio)</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top button -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m18 15-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <!-- Floating Humanized Concierge Widget -->
+  <a href="https://wa.me/919845012345?text=Hello%20Dream%20Home%20team,%20I'd%20like%20to%20chat%20about%20a%20property" target="_blank" rel="noopener noreferrer" class="concierge-float" aria-label="Chat with a Dream Home advisor on WhatsApp">
+    <div class="concierge-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+    </div>
+    <div class="concierge-status">
+      <span class="concierge-title">Chat with our team</span>
+      <span class="concierge-sub"><span class="online-dot"></span> Online &bull; Replies in mins</span>
+    </div>
+  </a>
+
+  <!-- External JavaScript strictly linked -->
+  <script src="{% static 'js/properties.js' %}"></script>
+  <script src="{% static 'js/script.js' %}"></script>
+  <script src="{% static 'js/auth.js' %}"></script>
+</body>
+</html>

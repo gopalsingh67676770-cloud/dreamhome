@@ -1,0 +1,540 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Dream Home Luxury Real Estate India</title>
+  <meta name="description" content="Discover Dream Home's heritage of trust, institutional property advisory, RERA compliance, and comprehensive luxury real estate services across India.">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container navbar">
+      <a href="{% url 'index' %}" class="brand-logo site-logo" aria-label="Dream Home Homepage">
+        <div class="brand-icon site-logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <span class="site-logo-text">Dream<span>Home</span></span>
+      </a>
+
+      <ul class="nav-links nav-menu" id="navLinks">
+        <li><a href="{% url 'index' %}" class="nav-link">Home</a></li>
+        <li><a href="{% url 'buy' %}" class="nav-link">Buy</a></li>
+        <li><a href="{% url 'rent' %}" class="nav-link">Rent</a></li>
+        <li><a href="{% url 'properties' %}" class="nav-link">Properties</a></li>
+        <li><a href="{% url 'about' %}" class="nav-link active">About Us</a></li>
+        <li><a href="{% url 'services' %}" class="nav-link">Services</a></li>
+        <li><a href="{% url 'contact' %}" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="nav-auth-container" id="navAuthContainer">
+          <a href="{% url 'login' %}" class="btn btn-primary btn-sm">Login / Sign Up</a>
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       PAGE BANNER
+       ========================================================================== -->
+  <section class="page-banner">
+    <div class="container">
+      <h1 class="page-banner-title">About Dream Home</h1>
+      <p class="page-banner-desc">Setting the benchmark for transparency, architectural distinction, and seamless property acquisitions across India's vibrant real estate landscape.</p>
+      <div class="breadcrumb">
+        <a href="{% url 'index' %}">Home</a>
+        <span>/</span>
+        <span>About Us</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       COMPANY INTRODUCTION & STORY
+       ========================================================================== -->
+  <section class="section">
+    <div class="container">
+      <div class="about-split">
+        <div class="about-image-wrap">
+          <img src="{% static 'images/property1.jpg' %}" alt="Dream Home Flagship Residence" class="about-image" loading="lazy">
+        </div>
+        <div class="about-text">
+          <span class="section-tag">Our Heritage &amp; Purpose</span>
+          <h2 class="section-title">Helping Families Find Homes They Truly Love Since 2014</h2>
+          <p class="section-desc">
+            Dream Home was born out of a simple, personal frustration: buying a home in India was too often filled with vague promises, confusing legal paperwork, and pushy brokers. We set out to change that by treating every homebuyer the way we would want our own families to be treated.
+          </p>
+          <p class="section-desc">
+            Over the past decade, we have had the honor of guiding more than 1,500 families to find their ideal sanctuary across Bengaluru, Mumbai, Hyderabad, and Goa. Every home in our collection is handpicked and verified by senior legal advocates — so you can step through your front door with joy, excitement, and complete peace of mind.
+          </p>
+
+          <div class="about-checklist">
+            <div class="about-check-item">
+              <svg class="about-check-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <div>
+                <strong>30-Year Title Search Diligence:</strong> Complete background verification conducted by high court advocates on every acquisition listing.
+              </div>
+            </div>
+
+            <div class="about-check-item">
+              <svg class="about-check-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <div>
+                <strong>Zero Hidden Brokerage:</strong> Complete fee transparency on primary market developer releases with zero buyer-side commissions.
+              </div>
+            </div>
+
+            <div class="about-check-item">
+              <svg class="about-check-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <div>
+                <strong>Dedicated NRI Client Desk:</strong> Tailored power of attorney assistance, FEMA compliance, and repatriation support for global Indians.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       MISSION & VISION
+       ========================================================================== -->
+  <section class="section bg-light">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Core Tenets</span>
+        <h2 class="section-title">Our Mission &amp; Strategic Vision</h2>
+        <p class="section-desc">Guiding every advisory engagement with unmatched integrity, institutional rigor, and human empathy.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="m4.93 4.93 4.24 4.24"/>
+              <path d="m14.83 9.17 4.24-4.24"/>
+              <path d="m14.83 14.83 4.24 4.24"/>
+              <path d="m9.17 14.83-4.24 4.24"/>
+              <circle cx="12" cy="12" r="4"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Our Mission</h3>
+          <p class="feature-desc">To make finding a home in India an honest, joyful, and completely transparent experience — replacing anxiety with confidence, every step of the way.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12h20"/>
+              <path d="M20 12v8H4v-8"/>
+              <path d="m4 4 8-2 8 2v8"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Our Vision</h3>
+          <p class="feature-desc">To be India's most trusted and loved home agency, celebrated not just for beautiful architecture, but for the lasting relationships and memories we help build.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">RERA Governance</h3>
+          <p class="feature-desc">Full compliance under statutory real estate regulatory authorities across Karnataka, Maharashtra, and Telangana with zero non-compliant projects.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">People First, Always</h3>
+          <p class="feature-desc">We never rush a closing. If a property doesn't suit your family's daily commute, sunlight preferences, or budget, we'll be the first to tell you to keep looking.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       EXPLANATION OF SERVICES
+       ========================================================================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Comprehensive Advisory</span>
+        <h2 class="section-title">End-to-End Real Estate Services</h2>
+        <p class="section-desc">From initial site inspections to registry execution and tenancy management, our specialized verticals cover every stage.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Luxury Home Acquisition</h3>
+          <p class="feature-desc">Curated representation for purchasing luxury villas, penthouses, and gated residences across tier-1 corridors with personalized negotiation.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="18" x="3" y="3" rx="2"/>
+              <path d="M3 9h18"/>
+              <path d="M9 21V9"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">High-Yield Rentals &amp; Leasing</h3>
+          <p class="feature-desc">Matching expatriates, corporate leaders, and high-net-worth tenants with furnished, serviced residences backed by thorough lease agreements.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" x2="8" y1="13" y2="13"/>
+              <line x1="16" x2="8" y1="17" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Title &amp; Legal Diligence</h3>
+          <p class="feature-desc">Independent title scrutiny reports, Khata transfer verification, encumbrance certificate analysis, and RERA compliance verification.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" x2="12" y1="1" y2="23"/>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Home Loan Concierge</h3>
+          <p class="feature-desc">Exclusive partnerships with premier Indian private banks (HDFC, ICICI, SBI) facilitating pre-negotiated home loan interest rates.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" x2="22" y1="12" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">NRI Property Management</h3>
+          <p class="feature-desc">Turnkey asset management for overseas citizens, including periodic inspection videography, tenant screening, and tax guidance.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Interior Architectural Advisory</h3>
+          <p class="feature-desc">Collaborating with acclaimed Indian interior architects to deliver turnkey bespoke fit-outs before possession handover.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       KEY ACHIEVEMENTS & METRICS
+       ========================================================================== -->
+  <section class="section bg-light">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">1,500+</div>
+          <div class="stat-label">Families Happily Settled</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">₹1,200 Cr+</div>
+          <div class="stat-label">Verified Real Estate Transacted</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">RERA &amp; Title Verified Listings</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">98.6%</div>
+          <div class="stat-label">Client Recommendation Rate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       STATUTORY DISCLOSURES & POLICIES (Privacy, Terms, RERA)
+       ========================================================================== -->
+  <section class="legal-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Transparency &amp; Governance</span>
+        <h2 class="section-title">Legal &amp; Regulatory Disclosures</h2>
+        <p class="section-desc">Our commitment to absolute compliance, data privacy, and ethical representation.</p>
+      </div>
+
+      <div class="legal-card" id="privacy">
+        <h3>Privacy &amp; Data Protection Policy</h3>
+        <p>Dream Home Real Estate Private Limited respects your personal privacy. Any information submitted through our inquiry forms, scheduling tools, or newsletter subscriptions is utilized exclusively to provide tailored property advisory services.</p>
+        <ul>
+          <li>We never sell, rent, or trade your contact information to third-party telemarketers or advertisers.</li>
+          <li>All submitted data is processed in accordance with the Information Technology Act, 2000 and Digital Personal Data Protection (DPDP) Act, 2023.</li>
+          <li>You may request complete removal or review of your contact records at any time by contacting our privacy desk at privacy@dreamhome.in.</li>
+        </ul>
+      </div>
+
+      <div class="legal-card" id="terms">
+        <h3>Terms &amp; Advisory Conditions</h3>
+        <p>By browsing the Dream Home portal, you acknowledge and agree to our standard advisory engagement terms:</p>
+        <ul>
+          <li><strong>Demonstration Notice:</strong> Listing specifications, architectural renderings, and pricing are published for portfolio demonstration and guidance purposes.</li>
+          <li><strong>Direct Verification:</strong> Official site walkthroughs, encumbrance certificates, and agreement drafts must be confirmed with our assigned licensed consultants before financial commitment.</li>
+          <li><strong>Brokerage &amp; Fees:</strong> All advisory charges comply with state statutory RERA brokerage benchmarks with zero unreceipted cash transactions.</li>
+        </ul>
+      </div>
+
+      <div class="legal-card" id="rera">
+        <h3>RERA Statutory Disclosures</h3>
+        <p>Dream Home operates in strict compliance with the Real Estate (Regulation and Development) Act, 2016 (RERA):</p>
+        <ul>
+          <li><strong>Karnataka RERA Registration:</strong> PRM/KA/RERA/1251/310/AG/240118/006543 (Bengaluru Urban &amp; Rural)</li>
+          <li><strong>MahaRERA Registration:</strong> A51900038921 (Mumbai Metropolitan Region)</li>
+          <li><strong>Compliance Guarantee:</strong> Every promoter project represented through our platform is validated against the respective state RERA online portal before publishing.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       CALL TO ACTION BANNER
+       ========================================================================== -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner">
+        <h2>Ready to Explore India's Finest Homes?</h2>
+        <p>Connect with a senior property advisor for a private confidential portfolio presentation tailored to your requirements.</p>
+        <div class="hero-search-actions">
+          <a href="{% url 'contact' %}" class="btn btn-white">Book a Consultation</a>
+          <a href="{% url 'buy' %}" class="btn btn-white-outline">Browse Verified Homes</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <!-- Newsletter Row -->
+      <div class="footer-newsletter-wrap">
+        <div class="newsletter-content">
+          <span class="newsletter-tag">Private Intelligence</span>
+          <h3 class="newsletter-title">Subscribe to the Dream Home Luxury Gazette</h3>
+          <p class="newsletter-desc">Receive exclusive off-market listings, prime Indian market indices, and pre-launch villa opportunities weekly.</p>
+        </div>
+        <form class="newsletter-form" id="footerNewsletterForm" novalidate>
+          {% csrf_token %}
+          <div class="newsletter-input-group">
+            <input type="email" class="newsletter-input" id="newsletterEmailInput" placeholder="Enter your official email" aria-label="Official Email" required>
+            <button type="submit" class="btn btn-primary" id="newsletterSubmitBtn">Subscribe</button>
+          </div>
+          <div class="newsletter-msg" id="newsletterFeedback"></div>
+        </form>
+      </div>
+
+      <!-- Main Footer Grid -->
+      <div class="footer-grid">
+        <!-- Col 1: Brand & Credentials -->
+        <div class="footer-brand">
+          <a href="{% url 'index' %}" class="footer-logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            <span>Dream<span>Home</span></span>
+          </a>
+          <p class="footer-desc">
+            India's benchmark luxury real estate advisory. Providing verified title diligence, institutional wealth advisory, and bespoke residency acquisition across premier Indian metros.
+          </p>
+          <div class="footer-badges">
+            <span class="badge badge-green">ISO 9001:2015</span>
+            <span class="badge badge-sale">CREDAI Member</span>
+            <span class="badge badge-rent">Karnataka RERA</span>
+          </div>
+        </div>
+
+        <!-- Col 2: Navigation Links -->
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="{% url 'index' %}" class="footer-link">Home</a></li>
+            <li><a href="{% url 'buy' %}" class="footer-link">Properties for Sale</a></li>
+            <li><a href="{% url 'rent' %}" class="footer-link">Residences for Rent</a></li>
+            <li><a href="{% url 'properties' %}" class="footer-link">Property Portfolio</a></li>
+            <li><a href="{% url 'services' %}" class="footer-link">Our Services</a></li>
+            <li><a href="{% url 'about' %}" class="footer-link">About Dream Home</a></li>
+            <li><a href="{% url 'contact' %}" class="footer-link">Contact Advisory</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Prime Metros -->
+        <div>
+          <h4 class="footer-heading">Prime Metros</h4>
+          <ul class="footer-links">
+            <li><a href="{% url 'buy' %}?location=Bengaluru" class="footer-link">Bengaluru Metro</a></li>
+            <li><a href="{% url 'buy' %}?location=Mumbai" class="footer-link">Mumbai &amp; BKC</a></li>
+            <li><a href="{% url 'buy' %}?location=Hyderabad" class="footer-link">Hyderabad HITEC City</a></li>
+            <li><a href="{% url 'buy' %}?location=Goa" class="footer-link">Goa Luxury Retreats</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Property Types -->
+        <div>
+          <h4 class="footer-heading">Properties</h4>
+          <ul class="footer-links">
+            <li><a href="{% url 'buy' %}?type=Villa" class="footer-link">Luxury Villas</a></li>
+            <li><a href="{% url 'buy' %}?type=Penthouse" class="footer-link">Skyline Penthouses</a></li>
+            <li><a href="{% url 'buy' %}?type=Apartment" class="footer-link">Premium Apartments</a></li>
+            <li><a href="{% url 'rent' %}" class="footer-link">Rental Flats</a></li>
+            <li><a href="{% url 'buy' %}?type=House" class="footer-link">Family Houses</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 5: Corporate Contact & Office Hours -->
+        <div>
+          <h4 class="footer-heading">Contact &amp; HQ</h4>
+          <div class="footer-contact-list">
+            <div class="footer-contact-item">
+              <svg class="footer-contact-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <div>
+                <strong>Bengaluru Headquarters</strong>
+                <span>Dream Home Towers, Level 8, Outer Ring Road, Manyata Tech Park, Bengaluru, KA 560045</span>
+              </div>
+            </div>
+            <div class="footer-contact-item">
+              <svg class="footer-contact-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <div>
+                <strong>Direct Lines &amp; Toll-Free</strong>
+                <div><a href="tel:18001203732">Toll-Free: 1800-120-DREAM (3732)</a></div>
+                <div><a href="tel:+918049208800">+91 (080) 4920-8800</a> | <a href="tel:+919845012345">+91 98450 12345</a></div>
+              </div>
+            </div>
+            <div class="footer-contact-item">
+              <svg class="footer-contact-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <div>
+                <strong>Official Email Desks</strong>
+                <div><a href="mailto:contact@dreamhome.in">contact@dreamhome.in</a></div>
+                <div><a href="mailto:nri.desk@dreamhome.in">nri.desk@dreamhome.in</a></div>
+              </div>
+            </div>
+            <div class="footer-contact-item">
+              <svg class="footer-contact-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <div>
+                <strong>Operating Hours (IST)</strong>
+                <span>Mon – Sat: 9:00 AM – 7:30 PM<br>Sunday: 10:00 AM – 4:00 PM (By Appointment)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Regulatory & RERA Registration Strip -->
+      <div class="footer-rera-bar">
+        <div class="rera-info">
+          <svg class="rera-shield-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <div class="rera-text">
+            <strong>RERA Statutory Registration:</strong> Karnataka RERA: PRM/KA/RERA/1251/310/AG/240118/006543 | MahaRERA: A51900038921 | GSTIN: 29AABCD1234E1Z5
+            <br>
+            <span>All properties marketed are compliant with the Real Estate (Regulation and Development) Act, 2016.</span>
+          </div>
+        </div>
+        <div class="rera-badges">
+          <span class="rera-pill">100% Verified Titles</span>
+          <span class="rera-pill">Zero Brokerage on New Launches</span>
+        </div>
+      </div>
+
+      <!-- Footer Bottom Row -->
+      <div class="footer-bottom">
+        <div>&copy; 2026 Dream Home Real Estate Private Limited. All rights reserved.</div>
+        <div class="footer-bottom-links">
+          <a href="{% url 'about' %}#privacy">Privacy Policy</a>
+          <a href="{% url 'about' %}#terms">Terms &amp; Conditions</a>
+          <a href="{% url 'about' %}#rera">RERA Disclosures</a>
+          <a href="{% url 'properties' %}">Sitemap</a>
+        </div>
+        <div>Crafted with precision for discerning homeowners across India. (Demonstration Portfolio)</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top button -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m18 15-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <!-- Floating Humanized Concierge Widget -->
+  <a href="https://wa.me/919845012345?text=Hello%20Dream%20Home%20team,%20I'd%20like%20to%20chat%20about%20a%20property" target="_blank" rel="noopener noreferrer" class="concierge-float" aria-label="Chat with a Dream Home advisor on WhatsApp">
+    <div class="concierge-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+    </div>
+    <div class="concierge-status">
+      <span class="concierge-title">Chat with our team</span>
+      <span class="concierge-sub"><span class="online-dot"></span> Online &bull; Replies in mins</span>
+    </div>
+  </a>
+
+  <!-- External JavaScript strictly linked -->
+  <script src="{% static 'js/properties.js' %}"></script>
+  <script src="{% static 'js/script.js' %}"></script>
+  <script src="{% static 'js/auth.js' %}"></script>
+</body>
+</html>
